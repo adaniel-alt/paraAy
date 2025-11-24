@@ -1,0 +1,88 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bienvenida Ay</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #cfe8ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      color: #2a4466;
+    }
+    .container {
+      text-align: center;
+      background: #e3f2ff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      max-width: 350px;
+    }
+    h1 { margin-bottom: 10px; }
+    h2 { opacity: 0.7; margin-top: 0; }
+    .pad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .btn {
+      padding: 15px;
+      background: #b5d9ff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    #accept { margin-top: 20px; width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="container" id="login-screen">
+    <h1>Bienvenida Ay</h1>
+    <h2>el día y el mes en el que nos conocimos</h2>
+
+    <div id="input-display" style="font-size:1.5rem; margin-top:10px; letter-spacing:10px;">____</div>
+
+    <div class="pad">
+      <button class="btn" onclick="press(1)">1</button>
+      <button class="btn" onclick="press(2)">2</button>
+      <button class="btn" onclick="press(3)">3</button>
+      <button class="btn" onclick="press(4)">4</button>
+      <button class="btn" onclick="press(5)">5</button>
+      <button class="btn" onclick="press(6)">6</button>
+      <button class="btn" onclick="press(7)">7</button>
+      <button class="btn" onclick="press(8)">8</button>
+      <button class="btn" onclick="press(9)">9</button>
+      <button class="btn" onclick="press(0)">0</button>
+    </div>
+
+    <button id="accept" class="btn" onclick="checkCode()">Aceptar</button>
+  </div>
+
+  <div id="music-screen" style="display:none; text-align:center;">
+    <h2>Esta canción y esta parte de la cancion me hace pensar en ti</h2>
+    <iframe width="300" height="170" src="https://www.youtube.com/embed/pn0b-ZCIJ90?start=52" frameborder="0" allowfullscreen></iframe>
+    <br><br>
+    <button class="btn" onclick="goToScratch()">Siguiente</button>
+  </div>
+
+  <script>
+    let code = "";
+    const correct = "2211";
+
+    function press(n){ if(code.length < 4){ code += n; document.getElementById("input-display").textContent = code.padEnd(4,"_"); }}
+
+    function checkCode(){ if(code === correct){ document.getElementById("login-screen").style.display="none"; document.getElementById("music-screen").style.display="block"; } else { alert("inténtalo de nuevo, tonta"); code=""; document.getElementById("input-display").textContent="____"; } }
+
+    function goToScratch(){ window.location.href = "scratch.html"; }
+  </script>
+</body>
+</html>
+

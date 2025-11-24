@@ -1,0 +1,83 @@
+
+<!-- scratch.html -->
+<!-- PLACE IN A SEPARATE FILE NAMED scratch.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorpresa</title>
+  <style>
+    body {
+      margin: 0;
+      background: #cfe8ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    #scratch-container {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+    #hidden-img {
+      width: 100%;
+      height: auto;
+      border-radius: 20px;
+    }
+    #scratch-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div id="scratch-container">
+    <img id="hidden-img" src="imagen.png" />
+    <canvas id="scratch-canvas"></canvas>
+  </div>
+
+  <script>
+    const img = document.getElementById("hidden-img");
+    const canvas = document.getElementById("scratch-canvas");
+    const ctx = canvas.getContext("2d");
+
+    img.onload = () => {
+      canvas.width = img.clientWidth;
+      canvas.height = img.clientHeight;
+      ctx.fillStyle = "#9ecbff";
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+    };
+
+    let scratching = false;
+
+    function scratch(e){
+      if(!scratching) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+      const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.beginPath();
+      ctx.arc(x, y, 35, 0, Math.PI*2);
+      ctx.fill();
+    }
+
+    canvas.addEventListener("mousedown", ()=> scratching=true);
+    canvas.addEventListener("mouseup", ()=> scratching=false);
+    canvas.addEventListener("mousemove", scratch);
+
+    canvas.addEventListener("touchstart", ()=> scratching=true);
+    canvas.addEventListener("touchend", ()=> scratching=false);
+    canvas.addEventListener("touchmove", (e)=>{
+      scratch(e.touches[0]);
+      e.preventDefault();
+    });
+  </script>
+</body>
+</html>
